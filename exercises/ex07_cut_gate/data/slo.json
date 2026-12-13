@@ -1,0 +1,1 @@
+{"min_eval_score": 0.90, "max_eval_drop": 0.02, "p95_latency_ms": 4000, "p95_ttft_ms": 800}

@@ -1,0 +1,28 @@
+# Môi trường ảo
+venv/
+.venv/
+env/
+
+# Bí mật (API key...)
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test / tooling cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+instructor_solutions/
