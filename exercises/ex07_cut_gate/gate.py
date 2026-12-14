@@ -40,8 +40,9 @@ def percentile(values, p):
 
     values rỗng hoặc p ngoài khoảng (0, 100] -> raise ValueError.
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: percentile")
+    if not values or not 0 < p <= 100:
+        raise ValueError('Expected nonempty values and 0 < p <= 100')
+    return sorted(values)[math.ceil(p / 100 * len(values)) - 1]
 
 
 def validate_cut(baseline, candidate, slo):
@@ -55,8 +56,20 @@ def validate_cut(baseline, candidate, slo):
 
     passed = True khi reasons rỗng.
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: validate_cut")
+    reasons = []
+    if candidate['eval_score'] < slo['min_eval_score']:
+        reasons.append('eval_below_min')
+    drop = baseline['eval_score'] - candidate['eval_score']
+    max_drop = slo['max_eval_drop']
+    if drop > max_drop and not math.isclose(drop, max_drop, rel_tol=1e-12, abs_tol=1e-12):
+        reasons.append('eval_regression')
+    if percentile(candidate['latency_ms'], 95) > slo['p95_latency_ms']:
+        reasons.append('latency_p95')
+    if percentile(candidate['ttft_ms'], 95) > slo['p95_ttft_ms']:
+        reasons.append('ttft_p95')
+    if candidate['cost_per_resolved'] >= baseline['cost_per_resolved']:
+        reasons.append('no_savings')
+    return not reasons, reasons
 
 
 def main(argv=None) -> int:
